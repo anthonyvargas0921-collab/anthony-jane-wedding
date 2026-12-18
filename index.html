@@ -126,7 +126,7 @@ footer{padding:2rem;text-align:center;font-size:.8rem;color:#8a7a6e;background:v
     <h1>Anthony &amp; Jane's<br>Wedding</h1>
     <em>You're Invited!</em>
     <hr>
-    <p>RSVP by <b>December 18, 2026, 11:00 PM</b></p>
+    <p>RSVP by <b>December 20, 2026, 11:00 PM</b></p>
     <p>Seating will be available after RSVP closes.</p>
     <hr>
     <p class="muted">Saturday, January 9, 2027, 3:00 PM<br>NDN Hotel Sto Tomas Batangas</p>
@@ -214,7 +214,7 @@ footer{padding:2rem;text-align:center;font-size:.8rem;color:#8a7a6e;background:v
 <section id="rsvp"><div class="wrap fade">
   <h2 style="font-size:clamp(2.2rem,6vw,3.6rem)">RSVP</h2>
   <p style="margin-top:.8rem">We would be honored by your presence. Kindly let us know if you are able to attend.</p>
-  <p style="margin-top:.6rem;color:#8a7a6e;font-size:.9rem" id="left">Please reply by December 18, 2026</p>
+  <p style="margin-top:.6rem;color:#8a7a6e;font-size:.9rem" id="left">Please reply by December 20, 2026</p>
 
   <form id="f" autocomplete="off">
     <label for="name">Your name</label>
@@ -259,7 +259,7 @@ footer{padding:2rem;text-align:center;font-size:.8rem;color:#8a7a6e;background:v
 /* ===== CONFIG ===== */
 const API = "https://script.google.com/macros/s/AKfycbzeDwxmAUE8j5GUAVG4-4Zuck_zWEZm_DvAvYFzowpzqfOMlu7L7FtXTQnuOe0oS3T7/exec";   // see SETUP.md
 const WEDDING = new Date("2027-01-09T15:00:00+08:00");
-const DEADLINE = new Date("2026-12-18T23:00:00+08:00");
+const DEADLINE = new Date("2026-12-20T23:00:00+08:00");
 
 const $ = id => document.getElementById(id);
 let chosen = null, seats = 1, count = 1, closed = false;
@@ -276,7 +276,7 @@ function tick(){
   $("m").textContent = p(Math.floor(t/6e4)%60); $("s").textContent = p(Math.floor(t/1e3)%60);
   let r = DEADLINE - Date.now();
   if (r <= 0){ closed = true; $("left").textContent = "RSVP is now closed."; }
-  else $("left").textContent = `Please reply by December 18, 2026 (${Math.floor(r/864e5)} days, ${Math.floor(r/36e5)%24}h ${Math.floor(r/6e4)%60}m left)`;
+  else $("left").textContent = `Please reply by December 20, 2026 (${Math.floor(r/864e5)} days, ${Math.floor(r/36e5)%24}h ${Math.floor(r/6e4)%60}m left)`;
 }
 tick(); setInterval(tick,1000);
 
